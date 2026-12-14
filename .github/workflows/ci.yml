@@ -1,0 +1,59 @@
+name: CI dbt
+
+# Roda o projeto inteiro (seeds, modelos e testes) sobre uma amostra sintética,
+# porque os dados reais da API-Football não podem ficar no repositório.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dbt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      DBT_PROFILES_DIR: .
+      FUT_DADOS: ci/amostra
+      DBT_DUCKDB_PATH: ci/amostra.duckdb
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar dbt
+        run: pip install -r requirements.txt
+
+      - name: Gerar amostra sintética
+        run: python scripts/gerar_amostra.py ci/amostra
+
+      - name: Conferir projeto
+        run: dbt parse
+
+      - name: dbt build (seeds, modelos e testes)
+        run: dbt build --fail-fast
+
+      - name: Gerar documentação
+        run: dbt docs generate
+
+      - name: Guardar documentação e resultados
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs
+          path: |
+            target/index.html
+            target/manifest.json
+            target/catalog.json
+            target/run_results.json
+          retention-days: 14

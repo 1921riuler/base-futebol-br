@@ -3,5 +3,6 @@ futebol:
   outputs:
     dev:
       type: duckdb
-      path: futebol.duckdb
+      # O CI usa outro arquivo (DBT_DUCKDB_PATH) para não misturar a amostra com a base real
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'futebol.duckdb') }}"
       threads: 4

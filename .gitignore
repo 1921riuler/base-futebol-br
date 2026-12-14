@@ -6,5 +6,6 @@ dbt_packages/
 *.duckdb.wal
 dados
 exports/
+ci/amostra/
 .env
 .user.yml
