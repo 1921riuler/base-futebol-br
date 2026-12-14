@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: dim_ligas
+    description: Ligas cobertas, com país e continente.
+    columns:
+      - name: liga_id
+        data_tests: [unique, not_null]
+
+  - name: dim_times
+    description: Um time por time_id (API-Football), com nome mais recente e nome no Transfermarkt.
+    columns:
+      - name: time_id
+        data_tests: [unique, not_null]
+
+  - name: dim_jogadores
+    description: Um jogador por jogador_id. Ano de nascimento aproximado (a API só dá a idade atual).
+    columns:
+      - name: jogador_id
+        data_tests: [unique, not_null]
+
+  - name: fct_jogador_temporada
+    description: >
+      Fato principal. Jogador x time x liga x temporada, com totais, métricas por 90 minutos e taxas.
+      amostra_suficiente marca quem passou do mínimo de minutos.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [jogador_id, time_id, liga_id, temporada]
+    columns:
+      - name: jogador_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_jogadores')
+                field: jogador_id
+      - name: taxa_chutes_no_alvo
+        data_tests:
+          - entre:
+              arguments: {minimo: 0, maximo: 1}
+      - name: taxa_duelos_ganhos
+        data_tests:
+          - entre:
+              arguments: {minimo: 0, maximo: 1}
+      - name: taxa_dribles_certos
+        data_tests:
+          - entre:
+              arguments: {minimo: 0, maximo: 1}
+              config:
+                severity: warn
+
+  - name: fct_partidas
+    description: Jogos da Série A 2020-2026 (Transfermarkt), com vencedor e totais de cartões e pênaltis.
+    columns:
+      - name: partida_id
+        data_tests: [unique, not_null]
+      - name: vencedor
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['mandante', 'empate', 'visitante']
+      - name: mandante_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('dim_times')
+                field: time_id
+
+  - name: fct_ausencias
+    description: Desfalques por jogador e jogo (lesão, suspensão, seleção, inativo).
+
+  - name: classificacao_calculada
+    description: >
+      Classificação recalculada jogo a jogo, com os critérios de desempate da CBF.
+      O teste classificacao_bate_com_api compara com a classificação oficial da API-Football.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [temporada, time_id]
+    columns:
+      - name: jogos
+        description: 38 numa temporada completa.
+        data_tests:
+          - entre:
+              arguments: {minimo: 1, maximo: 38}
+
+  - name: mando_de_campo
+    description: Pontos por jogo em casa e fora por time e temporada; vantagem_casa é a diferença.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [temporada, time_id]
+
+  - name: arbitros_temporada
+    description: Média de cartões, expulsões, pênaltis e vitórias do mandante por árbitro e temporada.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [arbitro, temporada]
+
+  - name: percentis_jogadores
+    description: >
+      Percentil (0 a 1) de cada jogador de linha na sua liga, temporada e posição, para 10 métricas.
+      Só entra quem passou do mínimo de minutos.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [jogador_id, time_id, liga_id, temporada]

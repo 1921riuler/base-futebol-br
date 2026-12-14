@@ -1,0 +1,35 @@
+name: futebol
+version: "0.1.0"
+config-version: 2
+profile: futebol
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+
+vars:
+  # A API-Football devolve a idade ATUAL do jogador em qualquer temporada.
+  # A coleta foi feita neste ano; idade_na_temporada = idade - (ano_coleta - temporada).
+  ano_coleta: 2026
+  # Minutos mínimos para entrar nos percentis (evita amostra pequena)
+  minutos_minimos: 900
+
+models:
+  futebol:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: view
+      +schema: intermediate
+    marts:
+      +materialized: table
+      core:
+        +schema: core
+      analise:
+        +schema: analise
+
+seeds:
+  futebol:
+    +schema: referencia

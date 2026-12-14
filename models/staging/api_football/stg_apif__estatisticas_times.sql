@@ -1,0 +1,23 @@
+select
+    time_id::bigint              as time_id,
+    temporada::int               as temporada,
+    trim(time)                   as time,
+    formacao                     as formacao_mais_usada,
+    jogos_com_formacao::int      as jogos_com_formacao,
+    jogos::int                   as jogos,
+    vitorias::int                as vitorias,
+    empates::int                 as empates,
+    derrotas::int                as derrotas,
+    gols_pro::int                as gols_pro,
+    gols_contra::int             as gols_contra,
+    clean_sheets::int            as jogos_sem_sofrer_gol,
+    sem_marcar::int              as jogos_sem_marcar,
+    cartoes_amarelos::int        as cartoes_amarelos,
+    cartoes_vermelhos::int       as cartoes_vermelhos,
+    sequencia_vitorias::int      as maior_sequencia_vitorias,
+    sequencia_derrotas::int      as maior_sequencia_derrotas,
+    maior_vitoria,
+    maior_derrota,
+    penaltis_cobrados::int       as penaltis_cobrados,
+    penaltis_convertidos::int    as penaltis_convertidos
+from {{ source('api_football', 'estatisticas_times') }}

@@ -1,0 +1,102 @@
+version: 2
+
+models:
+  - name: stg_apif__jogadores
+    description: Jogador x time x liga x temporada, tipado, com posição em português e idade corrigida para a temporada.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [jogador_id, time_id, liga_id, temporada]
+    columns:
+      - name: jogador_id
+        data_tests: [not_null]
+      - name: liga_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('ligas')
+                field: liga_id
+      - name: time_id
+        description: Nulo em poucas linhas da origem (jogador sem time na resposta da API).
+        data_tests:
+          - not_null:
+              config:
+                severity: warn
+      - name: posicao
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Goleiro', 'Defensor', 'Meio-campista', 'Atacante']
+      - name: minutos
+        data_tests: [nao_negativo]
+      - name: rating
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 0
+                maximo: 10
+      - name: idade_na_temporada
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 14
+                maximo: 45
+
+  - name: stg_apif__ausencias
+    description: Desfalques por jogo, sem as linhas repetidas da origem.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [jogador_id, time_id, data_hora, motivo_original]
+    columns:
+      - name: categoria
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['Lesão', 'Suspensão', 'Seleção', 'Inativo', 'Outro']
+
+  - name: stg_apif__lesoes
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [jogador_id, temporada]
+
+  - name: stg_apif__classificacao
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [time_id, temporada]
+
+  - name: stg_apif__estatisticas_times
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [time_id, temporada]
+
+  - name: stg_tm__partidas
+    description: Jogos da Série A no Transfermarkt, com time_id da API via de-para.
+    columns:
+      - name: partida_id
+        data_tests: [unique, not_null]
+      - name: mandante_id
+        description: Se ficar nulo, falta um time na seed de_para_times_tm.
+        data_tests: [not_null]
+      - name: visitante_id
+        data_tests: [not_null]
+      - name: gols_mandante
+        data_tests: [not_null, nao_negativo]
+      - name: gols_visitante
+        data_tests: [not_null, nao_negativo]
+
+  - name: stg_tm__cartoes
+    columns:
+      - name: partida_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_tm__partidas')
+                field: partida_id
+      - name: tipo
+        data_tests:
+          - not_null

@@ -1,0 +1,7 @@
+futebol:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: futebol.duckdb
+      threads: 4

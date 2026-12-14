@@ -1,0 +1,17 @@
+version: 2
+seeds:
+  - name: ligas
+    description: Ligas cobertas pela coleta, com país e continente. Mantida à mão.
+    columns:
+      - name: liga_id
+        description: ID da liga na API-Football.
+        data_tests: [unique, not_null]
+  - name: de_para_times_tm
+    description: >
+      Liga o nome do time no Transfermarkt ao time_id da API-Football.
+      Feita por correspondência de nomes e revisada à mão (Athletico e Atlético-MG não casam sozinhos).
+    columns:
+      - name: time_tm
+        data_tests: [unique, not_null]
+      - name: time_id
+        data_tests: [unique, not_null]

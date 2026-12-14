@@ -1,0 +1,14 @@
+version: 2
+
+sources:
+  - name: transfermarkt
+    description: Dados do Transfermarkt coletados pelo fut_data (páginas de jogos da Série A).
+    tables:
+      - name: jogos_arbitragem
+        description: Uma linha por jogo da Série A 2020-2026, com árbitro, placar, cartões e pênaltis.
+        config:
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/jogos_arbitragem_tm.csv', header = true)"
+      - name: cartoes
+        description: Uma linha por cartão mostrado nos jogos acima.
+        config:
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/cartoes_tm.csv', header = true)"
