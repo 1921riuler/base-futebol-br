@@ -225,15 +225,29 @@ def main():
         total[l['time']].append(l)
     historico = [{'time': t, 'temporadas': len({l['ano'] for l in ls}), **resumo_time(ls)} for t, ls in total.items()]
 
-    # jogos mais dramáticos: maior mudança de pontos depois dos 75'
+    # jogos decididos depois dos 75': algum gol depois dos 75' mudou quem vencia (mesmo que o resultado final repita o dos 75')
     dramas = []
+    brasilia = datetime.timezone(datetime.timedelta(hours=-3))
     for j in jogos:
         m75, v75 = placar_em(j['gols'], CORTE)
-        dm = pontos(j['gm'], j['gv']) - pontos(m75, v75)
-        if dm != 0:
-            fim = [f"{g[0]}{'+' + str(g[1]) if g[1] else ''}' {'M' if g[2] else 'V'}" for g in j['gols'] if g[0] > CORTE]
-            dramas.append({'ano': j['ano'], 'rodada': j['rodada'], 'data': datetime.datetime.fromtimestamp(j['ts'], datetime.timezone.utc).strftime('%Y-%m-%d'),
-                           'mandante': j['mandante'], 'visitante': j['visitante'], 'placar75': [m75, v75], 'placar': [j['gm'], j['gv']], 'gols_fim': fim})
+        m, v, mudancas = m75, v75, 0
+        for g in j['gols']:
+            if g[0] <= CORTE:
+                continue
+            antes = np.sign(m - v)
+            m += g[2]
+            v += not g[2]
+            mudancas += np.sign(m - v) != antes
+        if not mudancas:
+            continue
+        s75, sf = np.sign(m75 - v75), np.sign(j['gm'] - j['gv'])
+        tipo = ('vai e volta' if s75 == sf else 'virada' if s75 * sf < 0 else 'vitória no fim' if s75 == 0 else 'empate no fim')
+        fim = [f"{g[0]}{'+' + str(g[1]) if g[1] else ''}' {'M' if g[2] else 'V'}" for g in j['gols'] if g[0] > CORTE]
+        dramas.append({'ano': j['ano'], 'rodada': j['rodada'], 'data': datetime.datetime.fromtimestamp(j['ts'], brasilia).strftime('%Y-%m-%d'),
+                       'mandante': j['mandante'], 'visitante': j['visitante'], 'placar75': [m75, v75], 'placar': [j['gm'], j['gv']],
+                       'tipo': tipo, 'gols_fim': fim})
+    for ano in ANOS:
+        por_ano[ano]['jogos_decididos_depois75'] = sum(1 for d in dramas if d['ano'] == ano)
 
     print('descartados:', descartados)
     for a, r in por_ano.items():
@@ -247,7 +261,7 @@ def main():
     }
     with open(saida, 'w', encoding='utf-8') as f:
         json.dump(resultado, f, ensure_ascii=False, separators=(',', ':'))
-    print('salvo', saida, f'({len(times)} times-temporada, {len(dramas)} jogos que mudaram de resultado depois dos {CORTE})')
+    print('salvo', saida, f'({len(times)} times-temporada, {len(dramas)} jogos decididos depois dos {CORTE})')
 
 
 if __name__ == '__main__':
