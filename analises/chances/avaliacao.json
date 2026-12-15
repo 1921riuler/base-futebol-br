@@ -1,0 +1,42 @@
+{
+  "parametros": {
+    "meia_vida": 365,
+    "k": 10,
+    "promo_ataque": 0.8,
+    "promo_defesa": 1.1
+  },
+  "treino": {
+    "jogos": 1520,
+    "log_loss": 1.0364,
+    "log_loss_referencia": 1.0643,
+    "brier": 0.6223,
+    "brier_referencia": 0.6426,
+    "previsto": [
+      0.44,
+      0.266,
+      0.294
+    ],
+    "observado": [
+      0.461,
+      0.276,
+      0.263
+    ]
+  },
+  "validacao": {
+    "jogos": 760,
+    "log_loss": 1.0025,
+    "log_loss_referencia": 1.0453,
+    "brier": 0.5996,
+    "brier_referencia": 0.6291,
+    "previsto": [
+      0.459,
+      0.254,
+      0.286
+    ],
+    "observado": [
+      0.495,
+      0.262,
+      0.243
+    ]
+  }
+}

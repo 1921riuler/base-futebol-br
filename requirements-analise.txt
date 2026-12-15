@@ -1,0 +1,3 @@
+# Dependências das análises em analises/ (não usadas pelo CI do dbt)
+-r requirements.txt
+numpy==2.3.5

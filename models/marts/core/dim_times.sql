@@ -17,6 +17,8 @@ times as (
 
 select
     t.*,
+    coalesce(ne.nome_exibicao, t.time) as nome_exibicao,
     dp.time_tm
 from times t
 left join {{ ref('de_para_times_tm') }} dp using (time_id)
+left join {{ ref('nomes_exibicao') }} ne using (time_id)
