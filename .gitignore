@@ -11,3 +11,4 @@ ci/amostra/
 .user.yml
 analises/chances/dados.json
 analises/ligas/fatores.json
+analises/saf/dados.json
