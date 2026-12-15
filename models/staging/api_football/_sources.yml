@@ -10,20 +10,20 @@ sources:
       - name: jogadores
         description: Uma linha por jogador, time, liga e temporada. Série A e B 2015-2026; outras ligas 2024-2026.
         config:
-          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/jogadores.csv', header = true)"
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/jogadores.csv', header = true, quote = '\"', escape = '\"')"
       - name: ausencias_bruto
         description: Desfalques por jogo (lesão, suspensão, seleção), do endpoint /injuries.
         config:
-          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/ausencias_bruto.csv', header = true)"
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/ausencias_bruto.csv', header = true, quote = '\"', escape = '\"')"
       - name: lesoes
         description: Resumo de jogos perdidos por jogador e temporada, derivado de /injuries pelo coletor.
         config:
-          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/lesoes.csv', header = true)"
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/lesoes.csv', header = true, quote = '\"', escape = '\"')"
       - name: classificacao
         description: Classificação final (ou atual) da Série A, 2024-2026, do endpoint /standings.
         config:
-          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/classificacao.csv', header = true)"
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/classificacao.csv', header = true, quote = '\"', escape = '\"')"
       - name: estatisticas_times
         description: Estatísticas de temporada por time da Série A, do endpoint /teams/statistics.
         config:
-          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/estatisticas_times.csv', header = true)"
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/estatisticas_times.csv', header = true, quote = '\"', escape = '\"')"
