@@ -5,6 +5,8 @@ mais 23 ligas (2024-2026) da API-Football, e jogos, árbitros e cartões da Sér
 Transfermarkt. O dbt organiza os arquivos em camadas testadas e documentadas, e o DuckDB lê os CSVs
 direto do disco, sem servidor de banco.
 
+**Documentação (modelos, testes e linhagem):** https://1921riuler.github.io/base-futebol-br/
+
 ## Camadas
 
 | Camada | Schema | O que faz |

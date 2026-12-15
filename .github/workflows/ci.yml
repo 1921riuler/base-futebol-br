@@ -43,17 +43,41 @@ jobs:
       - name: dbt build (seeds, modelos e testes)
         run: dbt build --fail-fast
 
-      - name: Gerar documentação
-        run: dbt docs generate
+      - name: Gerar documentação (arquivo único)
+        run: |
+          dbt docs generate --static
+          mkdir -p site
+          cp target/static_index.html site/index.html
+          touch site/.nojekyll
 
-      - name: Guardar documentação e resultados
+      - name: Guardar resultados da execução
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: dbt-docs
+          name: dbt-resultados
           path: |
-            target/index.html
             target/manifest.json
-            target/catalog.json
             target/run_results.json
           retention-days: 14
+
+      - name: Preparar site para o GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+  # Publica a documentação só quando o build passou na main.
+  pages:
+    needs: dbt
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publicar no GitHub Pages
+        id: deploy
+        uses: actions/deploy-pages@v4
