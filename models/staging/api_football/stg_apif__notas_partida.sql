@@ -12,3 +12,7 @@ select
     case when try_cast(rating as double) > 0 then try_cast(rating as double) end as rating
 from {{ source('api_football', 'notas_partida') }}
 where minutos > 0
+  and jogador_id > 0  -- a API usa id 0 para jogador não identificado
+-- Em ~65 casos (de ~154 mil) a API repete o mesmo id em dois jogadores da mesma partida, com minutos e notas
+-- diferentes; sem como saber qual é o certo, as duas linhas ficam de fora.
+qualify count(*) over (partition by fixture_id, jogador_id) = 1

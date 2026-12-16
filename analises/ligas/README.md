@@ -20,15 +20,18 @@ estimados sem ela e a previsão é comparada com a nota real. Foram testadas 4 e
 
 | Métrica | Melhor erro do modelo | "Rende igual" | Uso |
 |---|---|---|---|
-| Nota | 0,333 (desde 2022, com tempo) | 0,397 | Fatores e simulador |
+| Nota | 0,193 (desde 2022, com tempo) | 0,252 | Fatores e simulador |
 | G+A por 90 | 0,160 | 0,162 | Empate: fica fora do simulador |
 
-Os reforços de 2026 renderam 0,24 de nota abaixo da previsão: o fator ainda é otimista.
+Os reforços de 2026 renderam 0,10 de nota abaixo da previsão: o fator ainda é um pouco otimista.
+
+Até 16/12/2026 a nota de 2026 vinha com o erro da API (jogos no banco contados como 0), e a validação dava
+erro de 0,333 contra 0,397 e viés de −0,24. Com a nota recalculada pelas partidas (`notas_partida`), ficou como acima.
 
 ## Limitações
 
-- A escala da nota depende da cobertura de estatísticas de cada liga (provável causa do Paraguai
-  parecer tão difícil quanto a Série A).
+- A escala da nota depende da cobertura de estatísticas de cada liga. O Paraguai parecia tão difícil
+  quanto a Série A por causa do erro de 2026; corrigido, ficou em +0,24.
 - Quem troca de liga não é aleatório (seleção e regressão à média).
 - A API só dá a idade atual: dentro do jogador, idade e ano se confundem.
 
