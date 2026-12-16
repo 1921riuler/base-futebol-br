@@ -1,7 +1,16 @@
 -- Fato principal: jogador x time x liga x temporada, com totais, métricas por 90 minutos e taxas.
 -- Os "por 90" são recalculados aqui a partir dos totais, para a regra ser uma só.
+-- A nota usa a média das partidas quando ela existe (notas_partida): em 2026 a nota de temporada da API
+-- passou a contar com 0 os jogos em que o jogador ficou no banco. rating_api guarda o valor original.
 with base as (
-    select * from {{ ref('stg_apif__jogadores') }}
+    select
+        j.*,
+        j.rating                                     as rating_api,
+        coalesce(n.rating_partidas, j.rating)        as rating_final,
+        case when n.rating_partidas is not null then 'partidas' when j.rating is not null then 'api' end as origem_rating
+    from {{ ref('stg_apif__jogadores') }} j
+    left join {{ ref('int_nota_temporada_partidas') }} n
+        using (jogador_id, time_id, liga_id, temporada)
 )
 
 select
@@ -16,7 +25,9 @@ select
     jogos,
     jogos_titular,
     minutos,
-    rating,
+    rating_final                                  as rating,
+    rating_api,
+    origem_rating,
     minutos >= {{ var('minutos_minimos') }} as amostra_suficiente,
 
     gols, assistencias, chutes, chutes_alvo, passes, passes_chave,

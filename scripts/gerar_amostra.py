@@ -155,6 +155,17 @@ def main():
             "duelos", "duelos_ganhos", "dribles_tentados", "dribles_certos", "faltas_sofridas",
             "faltas_cometidas"] + [f"{c}_90" for c in COLS_90], jogadores)
 
+    # Notas por partida (fixtures/players) para parte dos jogadores de 2025: a nota da temporada é recalculada
+    # a partir delas no dbt. Inclui jogos sem nota (vazio) e com nota 0, que ficam fora da média.
+    notas = []
+    for linha in [x for x in jogadores if x[7] == 71 and x[9] == 2025 and x[11] > 0][:60]:
+        jid, tid, jg = linha[0], int(linha[5]), int(linha[11])
+        for n in range(jg):
+            nota = rnd.choice(["", "0"]) if n == 0 else round(rnd.uniform(5.5, 8.5), 1)
+            notas.append([800000 + n, 71, 2025, (date(2025, 4, 13) + timedelta(days=7 * n)).isoformat(),
+                          tid, jid, rnd.choice([12, 45, 90]), rnd.randint(0, 1), nota])
+    gravar("notas_partida.csv", ["fixture_id", "liga_id", "temporada", "data", "time_id", "jogador_id", "minutos", "titular", "rating"], notas)
+
     # Desfalques: datas distintas por jogador, e uma linha repetida de propósito
     motivos = ["Injury", "Knee Injury", "Hamstring Injury", "Yellow Cards", "International duty", "Inactive"]
     ausencias, resumo = [], {}

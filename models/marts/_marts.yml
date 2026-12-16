@@ -34,6 +34,15 @@ models:
               arguments:
                 to: ref('dim_jogadores')
                 field: jogador_id
+      - name: rating
+        description: Nota média da temporada. Vem da média das partidas quando há notas_partida (2026), senão da API.
+      - name: rating_api
+        description: Nota de temporada como a API entrega (em 2026, conta com 0 os jogos no banco).
+      - name: origem_rating
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['partidas', 'api']
       - name: taxa_chutes_no_alvo
         data_tests:
           - entre:

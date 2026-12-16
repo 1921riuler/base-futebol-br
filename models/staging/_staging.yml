@@ -43,6 +43,20 @@ models:
                 minimo: 14
                 maximo: 45
 
+  - name: stg_apif__notas_partida
+    description: Nota de cada jogador em cada partida em que entrou em campo (/fixtures/players). Nota 0 ou vazia vira nula.
+    data_tests:
+      - combinacao_unica:
+          arguments:
+            colunas: [partida_id, jogador_id]
+    columns:
+      - name: rating
+        data_tests:
+          - entre:
+              arguments:
+                minimo: 0
+                maximo: 10
+
   - name: stg_apif__ausencias
     description: Desfalques por jogo, sem as linhas repetidas da origem.
     data_tests:

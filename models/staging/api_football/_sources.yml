@@ -11,6 +11,12 @@ sources:
         description: Uma linha por jogador, time, liga e temporada. Série A e B 2015-2026; outras ligas 2024-2026.
         config:
           external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/jogadores.csv', header = true, quote = '\"', escape = '\"')"
+      - name: notas_partida
+        description: >
+          Nota de cada jogador em cada partida (/fixtures/players), só de quem entrou em campo. Existe porque a nota
+          da temporada de /players passou a contar com 0 os jogos no banco em 2026; daqui ela é recalculada.
+        config:
+          external_location: "read_csv_auto('{{ env_var('FUT_DADOS', 'dados') }}/notas_partida.csv', header = true)"
       - name: ausencias_bruto
         description: Desfalques por jogo (lesão, suspensão, seleção), do endpoint /injuries.
         config:
