@@ -2,7 +2,7 @@
 # Base de futebol brasileiro
 
 Camada analítica em **dbt + DuckDB** sobre dados de futebol: Série A e Série B (2015-2026) e mais
-23 ligas (2024-2026) da API-Football, e jogos, árbitros e cartões da Série A (2020-2026) do
+28 ligas (2024-2026, entre elas as cinco grandes da Europa) da API-Football, e jogos, árbitros e cartões da Série A (2020-2026) do
 Transfermarkt.
 
 ## Como navegar

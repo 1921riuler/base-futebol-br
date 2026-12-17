@@ -1,6 +1,6 @@
 # Quanto rende quem chega de outra liga
 
-Fator de conversão da nota (rating da API-Football) entre 23 ligas e a Série A.
+Fator de conversão da nota (rating da API-Football) entre 28 ligas e a Série A (as cinco grandes da Europa entraram em dezembro de 2026).
 Página: https://1921riuler.github.io/quanto-rende/
 
 ## Método
@@ -20,7 +20,7 @@ estimados sem ela e a previsão é comparada com a nota real. Foram testadas 4 e
 
 | Métrica | Melhor erro do modelo | "Rende igual" | Uso |
 |---|---|---|---|
-| Nota | 0,193 (desde 2022, com tempo) | 0,252 | Fatores e simulador |
+| Nota | 0,195 (desde 2022, com tempo) | 0,253 | Fatores e simulador |
 | G+A por 90 | 0,160 | 0,162 | Empate: fica fora do simulador |
 
 Os reforços de 2026 renderam 0,10 de nota abaixo da previsão: o fator ainda é um pouco otimista.

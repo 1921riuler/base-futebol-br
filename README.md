@@ -1,7 +1,7 @@
 # Base de futebol brasileiro (dbt + DuckDB)
 
 Camada analítica sobre os dados coletados no projeto fut_data: Série A e Série B (2015-2026) e
-mais 23 ligas (2024-2026) da API-Football, e jogos, árbitros e cartões da Série A (2020-2026) do
+mais 28 ligas (2024-2026, entre elas as cinco grandes da Europa) da API-Football, e jogos, árbitros e cartões da Série A (2020-2026) do
 Transfermarkt. O dbt organiza os arquivos em camadas testadas e documentadas, e o DuckDB lê os CSVs
 direto do disco, sem servidor de banco.
 

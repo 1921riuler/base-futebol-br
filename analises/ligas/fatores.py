@@ -41,7 +41,7 @@ def carregar(desde=DESDE):
         f"""
         select f.jogador_id, f.nome, f.time, f.temporada, f.posicao, f.minutos, f.rating,
                f.participacoes_gol_90, f.idade_na_temporada,
-               case when l.pais = 'Brasil' then 'Brasil - ' || l.liga else l.pais end as unidade,
+               case when l.pais in ('Brasil', 'Espanha') then l.pais || ' - ' || l.liga else l.pais end as unidade,
                l.continente
         from core.fct_jogador_temporada f
         join referencia.ligas l using (liga_id)
