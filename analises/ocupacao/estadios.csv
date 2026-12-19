@@ -1,0 +1,25 @@
+estadio,padroes,capacidade,fonte
+Arena da Baixada (Ligga Arena),baixada,43981,API-Football
+Arena MRV,mrv,47465,API-Football
+Arena Fonte Nova,fonte nova,56500,API-Football
+Nilton Santos,nilton santos|olimpico joao havelange,46931,API-Football
+Castelão,placido,63908,API-Football
+Arena Condá,conda,22600,API-Football
+Neo Química Arena,neo quim,49205,API-Football
+Couto Pereira,couto pereira,45563,API-Football
+Mineirão,magalhaes pinto|mineirao,62170,API-Football
+Maracanã,maracana|mario filho,78838,API-Football
+Mané Garrincha,mane garrincha,72788,manual (valor oficial)
+Arena do Grêmio,arena do gremio,60540,API-Football
+Beira-Rio,beira|pinheiro borda,51300,API-Football
+Alfredo Jaconi,jaconi,19924,API-Football
+Campos Maia (Mirassol),campos maia,14534,API-Football
+Allianz Parque,allianz|nubank,43713,API-Football
+Nabi Abi Chedid (Bragantino),cicero de souza|nabi,17128,API-Football
+Mangueirão,mangueirao,53635,manual (valor oficial)
+Baenão (Remo),evandro almeida|baenao,17518,API-Football
+Morumbi,morumb,66795,API-Football
+Vila Belmiro,urbano caldeira|vila belmiro,16068,manual (a API traz 21.256)
+Ilha do Retiro,adelmar,32983,API-Football
+São Januário,sao januario,24584,API-Football
+Barradão,barrad,35980,API-Football
