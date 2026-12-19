@@ -52,3 +52,7 @@ python scripts/exportar.py            # tabelas de análise em exports/ (Parquet
 O dado bruto da API-Football não pode ser redistribuído pelos termos de uso. Por isso os CSVs de
 origem não estão no repositório, e `scripts/exportar.py` só exporta as tabelas do schema `analise`,
 que são métricas calculadas por este projeto.
+
+## Padrão dos sites
+
+Os sites de análise seguem o [padrão descrito aqui](PADRAO_SITES.md): estrutura da página, visual, publicações (carrossel de imagens dentro da página) e fluxo de publicação.
